@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘伟臣 · 个人简介</title>
+<meta name="description" content="刘伟臣，中国科学技术大学计算机软件与理论硕士，现就职于中国电子口岸数据中心宁波分中心，从事口岸智能化与行业大模型研发。">
+<style>
+  :root{
+    --ink:#1f2933;
+    --ink-2:#4a5560;
+    --ink-3:#7b8794;
+    --blue:#1b3f6b;
+    --blue-soft:#eef2f7;
+    --line:#e2e6ea;
+    --bg:#f6f7f8;
+    --card:#ffffff;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .serif{
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,serif;
+  }
+
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:48px 20px 64px;
+  }
+
+  /* ── 页眉 ───────────────────────────── */
+  .header{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:3px solid var(--blue);
+    border-radius:6px;
+    padding:36px 40px 30px;
+    margin-bottom:20px;
+  }
+
+  .header h1{
+    margin:0 0 6px;
+    font-size:32px;
+    font-weight:600;
+    letter-spacing:.12em;
+    color:var(--blue);
+  }
+
+  .header .role{
+    margin:0 0 18px;
+    font-size:15px;
+    color:var(--ink-2);
+  }
+
+  .header .role .divider{
+    margin:0 8px;
+    color:var(--ink-3);
+  }
+
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 0;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:13.5px;
+    color:var(--ink-3);
+  }
+
+  .meta span{
+    margin-right:24px;
+  }
+
+  .meta b{
+    font-weight:500;
+    color:var(--ink-2);
+  }
+
+  /* ── 导航 ───────────────────────────── */
+  .nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 26px;
+    padding:14px 40px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:20px;
+    font-size:14px;
+  }
+
+  .nav a{
+    color:var(--ink-2);
+    text-decoration:none;
+    padding:2px 0;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease,border-color .15s ease;
+  }
+
+  .nav a:hover{
+    color:var(--blue);
+    border-bottom-color:var(--blue);
+  }
+
+  /* ── 正文分节 ───────────────────────── */
+  .section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:32px 40px 34px;
+    margin-bottom:20px;
+  }
+
+  .section h2{
+    margin:0 0 20px;
+    font-size:19px;
+    font-weight:600;
+    color:var(--blue);
+    letter-spacing:.06em;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .section h2 .num{
+    margin-right:10px;
+    color:var(--ink-3);
+    font-weight:400;
+    font-size:16px;
+  }
+
+  .section h3{
+    margin:26px 0 12px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:.03em;
+  }
+
+  .section h3:first-of-type{
+    margin-top:0;
+  }
+
+  .section p{
+    margin:0 0 14px;
+    text-align:justify;
+    color:var(--ink-2);
+  }
+
+  .section p:last-child{
+    margin-bottom:0;
+  }
+
+  .lead{
+    color:var(--ink) !important;
+    font-size:15.5px;
+  }
+
+  /* ── 研究方向 ───────────────────────── */
+  .directions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:4px;
+  }
+
+  .direction{
+    border:1px solid var(--line);
+    border-left:2px solid var(--blue);
+    border-radius:4px;
+    padding:16px 18px;
+    background:#fbfcfd;
+  }
+
+  .direction h4{
+    margin:0 0 8px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--blue);
+    letter-spacing:.02em;
+  }
+
+  .direction p{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.8;
+    color:var(--ink-2);
+    text-align:left;
+  }
+
+  /* ── 时间线 ─────────────────────────── */
+  .timeline{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+
+  .timeline li{
+    position:relative;
+    padding:0 0 24px 132px;
+  }
+
+  .timeline li:last-child{
+    padding-bottom:0;
+  }
+
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:104px;
+    top:8px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--blue);
+  }
+
+  .timeline li::after{
+    content:"";
+    position:absolute;
+    left:107px;
+    top:18px;
+    bottom:-2px;
+    width:1px;
+    background:var(--line);
+  }
+
+  .timeline li:last-child::after{
+    display:none;
+  }
+
+  .timeline .date{
+    position:absolute;
+    left:0;
+    top:0;
+    width:94px;
+    font-size:13px;
+    line-height:1.9;
+    color:var(--ink-3);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  .timeline .item-title{
+    font-weight:600;
+    color:var(--ink);
+    font-size:14.5px;
+  }
+
+  .timeline .item-sub{
+    display:block;
+    font-size:13.5px;
+    color:var(--ink-2);
+    margin-top:2px;
+  }
+
+  .timeline .item-tag{
+    display:inline-block;
+    font-size:12px;
+    color:var(--blue);
+    background:var(--blue-soft);
+    border-radius:2px;
+    padding:0 6px;
+    margin-left:8px;
+    vertical-align:1px;
+    font-weight:400;
+  }
+
+  /* ── 论文 ───────────────────────────── */
+  .pub-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    counter-reset:pub;
+  }
+
+  .pub-list li{
+    position:relative;
+    padding:14px 0 14px 34px;
+    border-bottom:1px solid #eff1f3;
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-2);
+    text-align:justify;
+  }
+
+  .pub-list li:first-child{
+    padding-top:4px;
+  }
+
+  .pub-list li:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+  }
+
+  .pub-list li::before{
+    counter-increment:pub;
+    content:counter(pub)".";
+    position:absolute;
+    left:4px;
+    top:14px;
+    color:var(--ink-3);
+    font-size:13px;
+  }
+
+  .pub-list li:first-child::before{
+    top:4px;
+  }
+
+  .pub-list .venue{
+    font-style:italic;
+    color:var(--ink);
+  }
+
+  .pub-list .note{
+    display:block;
+    margin-top:4px;
+    font-size:12.5px;
+    color:var(--ink-3);
+  }
+
+  /* ── 页脚 ───────────────────────────── */
+  .footer{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-3);
+    padding:8px 0 0;
+    line-height:1.9;
+  }
+
+  /* ── 响应式 ─────────────────────────── */
+  @media (max-width:720px){
+    .wrap{padding:20px 12px 40px;}
+    .header{padding:26px 22px 22px;}
+    .header h1{font-size:26px;}
+    .nav{padding:12px 22px;gap:4px 18px;}
+    .section{padding:24px 22px 26px;}
+    .directions{grid-template-columns:1fr;}
+    .timeline li{padding-left:0;padding-bottom:22px;}
+    .timeline .date{position:static;display:block;width:auto;margin-bottom:2px;}
+    .timeline li::before,
+    .timeline li::after{display:none;}
+    .meta span{width:100%;margin-right:0;}
+  }
+
+  /* ── 打印 ───────────────────────────── */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .wrap{max-width:none;padding:0;}
+    .nav{display:none;}
+    .header,.section{border:none;border-radius:0;padding:0;margin-bottom:18px;box-shadow:none;}
+    .header{border-bottom:1.5pt solid var(--blue);padding-bottom:12px;}
+    .section h2{page-break-after:avoid;}
+    .timeline li,.pub-list li{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <h1 class="serif">刘伟臣</h1>
+    <p class="role">
+      中国电子口岸数据中心宁波分中心
+      <span class="divider">|</span>
+      口岸智能化与行业大模型研发
+    </p>
+    <div class="meta">
+      <span><b>学历</b>　中国科学技术大学　计算机软件与理论　硕士</span>
+      <span><b>方向</b>　演化优化 · 多模态检索 · 口岸行业大模型</span>
+      <span><b>领域</b>　政务信息化 · 数据安全合规</span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#intro">个人简介</a>
+    <a href="#research">研究方向</a>
+    <a href="#experience">教育与工作经历</a>
+    <a href="#publications">代表性论文</a>
+  </nav>
+
+  <section class="section" id="intro">
+    <h2 class="serif"><span class="num">一</span>个人简介</h2>
+    <p class="lead">刘伟臣，中国科学技术大学计算机科学与技术学院硕士（计算机软件与理论专业，2017 届优秀毕业生），现就职于中国电子口岸数据中心宁波分中心，从事口岸智能化与行业大模型研发工作。</p>
+    <p>本科就读于武汉理工大学航运学院航海技术专业，在校期间辅修华中科技大学计算机科学与技术第二专业；本科阶段作为项目负责人牵头研发多功能智能航行无人艇，获第二届全国航行器设计与制作大赛一等奖，形成“海洋工程 + 计算机”跨学科基础。2014 年推免进入中国科学技术大学，师从演化计算领域学者 Thomas Weise（汤卫思）教授，硕士期间聚焦组合优化与混合元启发式，围绕旅行商问题（TSP）开展局部搜索与演化算法融合研究，累计发表 EI 论文 5 篇；读研期间担任学硕班党支部书记，负责党务与班级组织工作。</p>
+    <p>2016 年研究生期间进入产业界开展算法与工程实践，先后在阿里巴巴菜鸟网络从事物流调度与路径优化算法研究，在思科上海大数据部门从事大数据平台与数据智能相关工作。2017 年硕士毕业后加入华为杭州研究所，先后在华为云与终端消费者云产品线工作近九年，参与 DLI 大数据服务研发，主导 HeatingGo 智慧供热平台落地哈尔滨千万级供热项目；参与小艺搜索体系建设，主导 App 搜索、图片搜索、多模态融合搜索引擎研发，支撑千万级日活、十万级 QPS 的线上搜索业务。</p>
+    <p>2026 年 1 月入职中国电子口岸数据中心宁波分中心，面向口岸政务场景落地人工智能应用，主导口岸热线语音智能分析系统研发，通过语音识别与内容理解自动定位问题录音、辅助服务质检，推动口岸热线服务质量提升。工作中坚持“算法打底、工程落地、数据安全合规”三位一体。</p>
+  </section>
+
+  <section class="section" id="research">
+    <h2 class="serif"><span class="num">二</span>研究方向</h2>
+    <div class="directions">
+      <div class="direction">
+        <h4>演化优化与智能搜索</h4>
+        <p>组合优化、元启发式算法、检索与排序算法。</p>
+      </div>
+      <div class="direction">
+        <h4>多模态检索与智能体</h4>
+        <p>图文理解、混合检索（RRF / Cross-Encoder）、大模型工具调用与工作流。</p>
+      </div>
+      <div class="direction">
+        <h4>口岸行业大模型与数据安全</h4>
+        <p>海关知识库问答、语音质检、HS Code 智能归类、涉密数据分级与安全合规。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="serif"><span class="num">三</span>教育与工作经历</h2>
+
+    <h3>教育经历</h3>
+    <ul class="timeline">
+      <li>
+        <span class="date">2010.09–2014.06</span>
+        <span class="item-title">武汉理工大学　航运学院　航海技术　本科</span>
+        <span class="item-sub">辅修华中科技大学计算机科学与技术第二专业</span>
+        <span class="item-sub">项目负责人，《多功能智能航行无人艇》，第二届全国航行器设计与制作大赛一等奖</span>
+      </li>
+      <li>
+        <span class="date">2014.09–2017.06</span>
+        <span class="item-title">中国科学技术大学　计算机科学与技术学院　理学硕士</span>
+        <span class="item-sub">计算机软件与理论专业；导师 Thomas Weise（汤卫思）教授</span>
+        <span class="item-sub">学硕班党支部书记；校级优秀毕业生</span>
+      </li>
+    </ul>
+
+    <h3>工作经历</h3>
+    <ul class="timeline">
+      <li>
+        <span class="date">2017.07–2026.01</span>
+        <span class="item-title">华为技术有限公司　杭州研究所</span>
+        <span class="item-sub">华为云：DLI 大数据服务；HeatingGo 智慧供热平台（落地哈尔滨千万级供热项目）</span>
+        <span class="item-sub">终端消费者云：小艺 App 搜索 / 图片搜索 / 多模态融合搜索，支撑千万 DAU、十万 QPS</span>
+      </li>
+      <li>
+        <span class="date">2026.01–至今</span>
+        <span class="item-title">中国电子口岸数据中心宁波分中心</span>
+        <span class="item-sub">口岸热线语音智能分析系统；海关知识库问答、HS Code 智能归类等口岸 AI 应用研发</span>
+      </li>
+    </ul>
+
+    <h3>产业实践（研究生期间）</h3>
+    <ul class="timeline">
+      <li>
+        <span class="date">研究生期间</span>
+        <span class="item-title">阿里巴巴菜鸟网络</span>
+        <span class="item-sub">物流调度与路径优化算法研究</span>
+      </li>
+      <li>
+        <span class="date">研究生期间</span>
+        <span class="item-title">思科（Cisco）上海　大数据部门</span>
+        <span class="item-sub">大数据平台与数据智能研发</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="publications">
+    <h2 class="serif"><span class="num">四</span>代表性论文</h2>
+    <p style="font-size:13.5px;color:var(--ink-3);margin-bottom:8px;">累计发表 EI 论文 5 篇，均与导师合作。</p>
+    <ol class="pub-list">
+      <li>
+        Weichen Liu, Thomas Weise, Yuezhong Wu, Qi Qi. Combining Two Local Searches with Crossover: An Efficient Hybrid Algorithm for the Traveling Salesman Problem. <span class="venue">GECCO 2017</span>: 298–305.
+        <span class="note">第一作者 · EI · CCF-C</span>
+      </li>
+      <li>
+        Weichen Liu, Thomas Weise, Yuezhong Wu, Raymond Chiong. Hybrid Ejection Chain Methods for the Traveling Salesman Problem. <span class="venue">BIC-TA 2015</span>: 268–282.
+        <span class="note">第一作者 · EI</span>
+      </li>
+      <li>
+        Thomas Weise, Yuezhong Wu, Weichen Liu, Raymond Chiong. Implementation Issues in Optimization Algorithms: Do They Matter? <span class="venue">Journal of Experimental &amp; Theoretical Artificial Intelligence</span>, 31(4): 533–554, 2019.
+        <span class="note">第三作者 · EI 期刊 · CCF-C</span>
+      </li>
+      <li>
+        Thomas Weise, Yan Jiang, Qi Qi, Weichen Liu. A Branch-and-Bound-Based Crossover Operator for the Traveling Salesman Problem. <span class="venue">International Journal of Cognitive Informatics &amp; Natural Intelligence</span>, 13(3): 1–18, 2019.
+        <span class="note">第四作者 · EI Compendex / ESCI / Scopus</span>
+      </li>
+      <li>
+        Yuezhong Wu, Thomas Weise, Weichen Liu. Hybridizing Different Local Search Algorithms with Each Other and Evolutionary Computation. <span class="venue">GECCO Companion 2016</span>: 57–58.
+        <span class="note">第三作者 · EI</span>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    本页内容以客观陈述为主，信息以正式材料为准。<br>
+    最近更新：2026 年 11 月
+  </footer>
+
+</div>
+</body>
+</html>
