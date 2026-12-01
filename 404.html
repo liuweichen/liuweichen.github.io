@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · 页面不存在</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#1c2733;
+    --ink-2:#46566a;
+    --ink-3:#93a1b0;
+    --accent:#274a73;
+    --hairline:#e4e8ee;
+    --bg:#eef1f4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg,#e7ebf0 0%,var(--bg) 320px);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    background:#fff;
+    border-top:3px solid var(--accent);
+    border-radius:6px;
+    padding:56px 72px;
+    text-align:center;
+    box-shadow:0 1px 2px rgba(28,39,51,.05),0 12px 44px rgba(28,39,51,.08);
+    max-width:460px;
+    margin:24px;
+  }
+  .code{
+    font-size:52px;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--accent);
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  h1{
+    margin:14px 0 6px;
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.08em;
+  }
+  p{
+    margin:0 0 26px;
+    font-size:13.5px;
+    line-height:1.9;
+    color:var(--ink-2);
+  }
+  a{
+    display:inline-block;
+    padding:8px 26px;
+    border:1px solid var(--accent);
+    border-radius:4px;
+    color:var(--accent);
+    text-decoration:none;
+    font-size:14px;
+    letter-spacing:.06em;
+    transition:background .18s ease,color .18s ease;
+  }
+  a:hover{
+    background:var(--accent);
+    color:#fff;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="code">404</div>
+  <h1>页面不存在</h1>
+  <p>你访问的页面可能已被移动或删除。</p>
+  <a href="https://liuweichen.github.io/">返回首页</a>
+</div>
+</body>
+</html>
